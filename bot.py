@@ -4,6 +4,7 @@ import asyncio
 import io
 import urllib.parse
 import urllib.request
+import json
 from flask import Flask
 from google import genai
 from telegram import Update
@@ -83,6 +84,38 @@ async def image_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE):
         await update.message.reply_text("Не получилось нарисовать картинку, попробуй позже.")
 
 if __name__ == "__main__":
+   def search_music(query: str):
+    url = (
+        «https://itunes.apple.com/search?term=«
+        + urllib.parse.quote(query)
+        + «&media=music&limit=3»
+    )
+    req = urllib.request.Request(url, headers={"User-Agent": "telegram-bot"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        data = json.loads(r.read().decode("utf-8"))
+    return data.get("results", [])
+
+async def music_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    query = " ".join(context.args).strip()
+    if not query:
+        await update.message.reply_text("Напиши так: /music imagine dragons")
+        return
+    try:
+        tracks = await asyncio.to_thread(search_music, query)
+    except Exception as e:
+        print(e)
+        await update.message.reply_text("Не получилось найти музыку, попробуй позже.")
+        return
+    if not tracks:
+        await update.message.reply_text("Ничего не нашла по этому запросу.")
+        return
+    lines = []
+    for t in tracks:
+        name = t.get("trackName», «Без названия»)
+        artist = t.get("artistName», "")
+        preview = t.get(«previewUrl», ")
+        lines.append(f"{name} — {artist}\n{preview}")
+    await update.message.reply_text(«\n\n».join(lines))
     threading.Thread(target=run_web, daemon=True).start()
     app = ApplicationBuilder().token(TELEGRAM_TOKEN).build()
     app.add_handler(CommandHandler("start", start))
