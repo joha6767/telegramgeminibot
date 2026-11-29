@@ -5,6 +5,9 @@ from flask import Flask
 from google import genai
 from telegram import Update
 from telegram.ext import ApplicationBuilder, MessageHandler, CommandHandler, filters, ContextTypes
+import io
+import urllib.parse
+import urllib.request
 
 TELEGRAM_TOKEN = os.environ["TELEGRAM_TOKEN"]
 GEMINI_KEY = os.environ["GEMINI_API_KEY"]
@@ -56,10 +59,33 @@ def home():
 def run_web():
     web.run(host="0.0.0.0", port=int(os.environ.get("PORT", 10000)))
 
+def generate_image_bytes(prompt: str) -> bytes:
+    url = (
+        «https://image.pollinations.ai/prompt/«
+        + urllib.parse.quote(prompt)
+        + «?width=1024&height=1024&nologo=true»
+    )
+    req = urllib.request.Request(url, headers={«User-Agent»: «telegram-bot»})
+    with urllib.request.urlopen(req, timeout=120) as r:
+        return r.read()
+
+async def image_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    prompt = « «.join(context.args).strip()
+    if not prompt:
+        await update.message.reply_text(«Напиши так: /image кот в космосе»)
+        return
+    await update.message.reply_text(«Рисую...»)
+    try:
+        data = await asyncio.to_thread(generate_image_bytes, prompt)
+        await update.message.reply_photo(photo=io.BytesIO(data), caption=prompt[:200])
+    except Exception as e:
+        print(e)
+        await update.message.reply_text(«Не получилось нарисовать картинку, попробуй позже.»)
 if __name__ == "__main__":
     threading.Thread(target=run_web, daemon=True).start()
     app = ApplicationBuilder().token(TELEGRAM_TOKEN).build()
     app.add_handler(CommandHandler("start", start))
     app.add_handler(CommandHandler("reset", reset))
     app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, answer))
+app.add_handler(CommandHandler(«image», image_cmd))
     app.run_polling()
