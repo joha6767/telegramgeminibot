@@ -33,20 +33,20 @@ async def answer(update: Update, context: ContextTypes.DEFAULT_TYPE):
     chat_id = update.effective_chat.id
     text = update.message.text
     history = histories.setdefault(chat_id, [])
-    history.append({«role»: «user», «parts»: [{«text»: text}]})
+    history.append({"role": «user», "parts": [{"text": text}]})
     del history[:-20]
     try:
         response = await asyncio.to_thread(
             client.models.generate_content,
             model=MODEL,
             contents=history,
-            config={«system_instruction»: SYSTEM},
+            config={"system_instruction": SYSTEM},
         )
-        reply = response.text or «Пустой ответ, попробуй переформулировать.»
+        reply = response.text or «Пустой ответ, попробуй переформулировать."
     except Exception as e:
-        reply = «Ошибка при обращении к Gemini. Возможно, закончился лимит. Попробуй позже.»
+        reply = «Ошибка при обращении к Gemini. Возможно, закончился лимит. Попробуй позже."
         print(e)
-    history.append({«role»: «model», «parts»: [{«text»: reply}]})
+    history.append({"role"»: "model", "parts": [{"text»: reply}]})
     for i in range(0, len(reply), 4000):
         await update.message.reply_text(reply[i:i + 4000])
 
@@ -82,11 +82,11 @@ async def image_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE):
         print(e)
         await update.message.reply_text("Не получилось нарисовать картинку, попробуй позже.")
 
-if name == «__main__»:
+if name == "__main__»:
     threading.Thread(target=run_web, daemon=True).start()
     app = ApplicationBuilder().token(TELEGRAM_TOKEN).build()
-    app.add_handler(CommandHandler(«start», start))
-    app.add_handler(CommandHandler(«reset», reset))
-    app.add_handler(CommandHandler(«image», image_cmd))
+    app.add_handler(CommandHandler("start", start))
+    app.add_handler(CommandHandler("reset", reset))
+    app.add_handler(CommandHandler("image", image_cmd))
     app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, answer))
     app.run_polling()
