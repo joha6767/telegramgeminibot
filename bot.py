@@ -44,7 +44,7 @@ async def answer(update: Update, context: ContextTypes.DEFAULT_TYPE):
         )
         reply = response.text or "Пустой ответ, попробуй переформулировать."
     except Exception as e:
-        reply = «Ошибка при обращении к Gemini. Возможно, закончился лимит. Попробуй позже."
+        reply = "Ошибка при обращении к Gemini. Возможно, закончился лимит. Попробуй позже."
         print(e)
     history.append({"role"»: "model", "parts": [{"text»: reply}]})
     for i in range(0, len(reply), 4000):
