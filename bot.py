@@ -111,7 +111,7 @@ async def music_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE):
         return
     lines = []
     for t in tracks:
-        name = t.get("trackName", «Без названия")
+        name = t.get("trackName", "Без названия")
         artist = t.get("artistName", "")
         preview = t.get("previewUrl", ")
         lines.append(f"{name} — {artist}\n{preview}")
