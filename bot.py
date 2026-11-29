@@ -46,7 +46,7 @@ async def answer(update: Update, context: ContextTypes.DEFAULT_TYPE):
     except Exception as e:
         reply = "Ошибка при обращении к Gemini. Возможно, закончился лимит. Попробуй позже."
         print(e)
-    history.append({"role"»: "model", "parts": [{"text": reply}]})
+    history.append({"role": "model", "parts": [{"text": reply}]})
     for i in range(0, len(reply), 4000):
         await update.message.reply_text(reply[i:i + 4000])
 
