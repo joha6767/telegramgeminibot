@@ -8,7 +8,7 @@ from telegram.ext import ApplicationBuilder, MessageHandler, CommandHandler, fil
 
 TELEGRAM_TOKEN = os.environ["TELEGRAM_TOKEN"]
 GEMINI_KEY = os.environ["GEMINI_API_KEY"]
-MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.1-flash-lite-image")
+MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.1-flash-lite-")
 
 client = genai.Client(api_key=GEMINI_KEY)
 
