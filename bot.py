@@ -61,7 +61,7 @@ def run_web():
 
 def generate_image_bytes(prompt: str) -> bytes:
     url = (
-        "https://image.pollinations.ai/prompt/«
+        "https://image.pollinations.ai/prompt/"
         + urllib.parse.quote(prompt)
         + «?width=1024&height=1024&nologo=true"
     )
