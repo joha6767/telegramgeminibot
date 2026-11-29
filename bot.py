@@ -33,7 +33,7 @@ async def answer(update: Update, context: ContextTypes.DEFAULT_TYPE):
     chat_id = update.effective_chat.id
     text = update.message.text
     history = histories.setdefault(chat_id, [])
-    history.append({"role": «user», "parts": [{"text": text}]})
+    history.append({"role": "user", "parts": [{"text": text}]})
     del history[:-20]
     try:
         response = await asyncio.to_thread(
