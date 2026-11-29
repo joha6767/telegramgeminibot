@@ -82,7 +82,7 @@ async def image_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE):
         print(e)
         await update.message.reply_text("Не получилось нарисовать картинку, попробуй позже.")
 
-if name == "__main__»:
+if name == "__main__":
     threading.Thread(target=run_web, daemon=True).start()
     app = ApplicationBuilder().token(TELEGRAM_TOKEN).build()
     app.add_handler(CommandHandler("start", start))
