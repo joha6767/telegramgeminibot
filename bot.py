@@ -86,9 +86,9 @@ async def image_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE):
 if __name__ == "__main__":
    def search_music(query: str):
     url = (
-        «https://itunes.apple.com/search?term=«
+        "https://itunes.apple.com/search?term="
         + urllib.parse.quote(query)
-        + «&media=music&limit=3»
+        + "&media=music&limit=3"
     )
     req = urllib.request.Request(url, headers={"User-Agent": "telegram-bot"})
     with urllib.request.urlopen(req, timeout=30) as r:
