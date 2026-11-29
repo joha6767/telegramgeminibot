@@ -23,7 +23,7 @@ SYSTEM = (
 histories = {}
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    await update.message.reply_text("Привет, я Джарвис! Я помогу тебе с заданиями по школьным предметам: математика, английский, русский и другие. Ещё могу помочь с программированием и IT: объясняю код, ищу ошибки."
+    await update.message.reply_text("Привет, я Джарвис! Я помогу тебе с заданиями по школьным предметам: математика, английский, русский и другие. Ещё могу помочь с программированием и IT: объясняю код, ищу ошибки.")
 
 async def reset(update: Update, context: ContextTypes.DEFAULT_TYPE):
     histories.pop(update.effective_chat.id, None)
