@@ -42,7 +42,7 @@ async def answer(update: Update, context: ContextTypes.DEFAULT_TYPE):
             contents=history,
             config={"system_instruction": SYSTEM},
         )
-        reply = response.text or «Пустой ответ, попробуй переформулировать."
+        reply = response.text or "Пустой ответ, попробуй переформулировать."
     except Exception as e:
         reply = «Ошибка при обращении к Gemini. Возможно, закончился лимит. Попробуй позже."
         print(e)
